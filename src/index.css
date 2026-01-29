@@ -1,0 +1,230 @@
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/500.css";
+@import "@fontsource/playfair-display/600.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/playfair-display/400-italic.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm cream/beige palette for Somali wedding platform */
+    --background: 30 25% 96%;
+    --foreground: 20 25% 20%;
+
+    --card: 30 20% 98%;
+    --card-foreground: 20 25% 20%;
+
+    --popover: 30 20% 98%;
+    --popover-foreground: 20 25% 20%;
+
+    /* Dusty rose primary */
+    --primary: 354 32% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Warm cream secondary */
+    --secondary: 30 25% 92%;
+    --secondary-foreground: 20 25% 25%;
+
+    /* Light cream muted */
+    --muted: 30 20% 94%;
+    --muted-foreground: 20 10% 45%;
+
+    /* Olive/khaki accent */
+    --accent: 50 20% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Rose pink for highlights */
+    --rose: 354 40% 65%;
+    --rose-light: 354 50% 92%;
+    --rose-foreground: 354 32% 35%;
+
+    /* Olive/khaki for traditions section */
+    --olive: 50 15% 52%;
+    --olive-light: 50 20% 90%;
+    --olive-foreground: 50 15% 25%;
+
+    /* Status colors */
+    --success: 145 45% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 35 85% 55%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 354 32% 55%;
+
+    --radius: 0.75rem;
+
+    /* Typography */
+    --font-display: "Playfair Display", serif;
+    --font-body: "Inter", sans-serif;
+
+    /* Shadows */
+    --shadow-soft: 0 2px 8px -2px hsl(20 25% 20% / 0.08);
+    --shadow-card: 0 4px 16px -4px hsl(20 25% 20% / 0.1);
+    --shadow-elevated: 0 8px 30px -8px hsl(20 25% 20% / 0.15);
+
+    /* Sidebar */
+    --sidebar-background: 30 25% 97%;
+    --sidebar-foreground: 20 25% 30%;
+    --sidebar-primary: 354 32% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 354 50% 95%;
+    --sidebar-accent-foreground: 354 32% 35%;
+    --sidebar-border: 30 20% 90%;
+    --sidebar-ring: 354 32% 55%;
+  }
+
+  .dark {
+    --background: 20 20% 10%;
+    --foreground: 30 20% 95%;
+
+    --card: 20 20% 12%;
+    --card-foreground: 30 20% 95%;
+
+    --popover: 20 20% 12%;
+    --popover-foreground: 30 20% 95%;
+
+    --primary: 354 40% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 20 15% 18%;
+    --secondary-foreground: 30 20% 90%;
+
+    --muted: 20 15% 20%;
+    --muted-foreground: 30 15% 60%;
+
+    --accent: 50 20% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --rose: 354 45% 55%;
+    --rose-light: 354 30% 20%;
+    --rose-foreground: 354 50% 80%;
+
+    --olive: 50 20% 45%;
+    --olive-light: 50 15% 18%;
+    --olive-foreground: 50 30% 80%;
+
+    --success: 145 45% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 35 80% 50%;
+    --warning-foreground: 0 0% 100%;
+    --destructive: 0 60% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 20 15% 20%;
+    --input: 20 15% 20%;
+    --ring: 354 40% 60%;
+
+    --sidebar-background: 20 20% 8%;
+    --sidebar-foreground: 30 20% 90%;
+    --sidebar-primary: 354 40% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 354 30% 18%;
+    --sidebar-accent-foreground: 354 50% 80%;
+    --sidebar-border: 20 15% 18%;
+    --sidebar-ring: 354 40% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 transition-colors;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 transition-colors;
+  }
+
+  .btn-outline {
+    @apply border border-foreground/20 bg-transparent hover:bg-secondary transition-colors;
+  }
+
+  .btn-rose {
+    @apply bg-rose text-white hover:bg-rose/90 transition-colors;
+  }
+
+  .btn-olive {
+    @apply bg-olive text-white hover:bg-olive/90 transition-colors;
+  }
+
+  .card-elevated {
+    @apply bg-card rounded-xl shadow-card border border-border/50;
+  }
+
+  .section-olive {
+    @apply bg-olive-light;
+  }
+
+  .section-rose {
+    @apply bg-rose-light;
+  }
+
+  .text-display {
+    @apply font-display;
+  }
+
+  .text-display-italic {
+    @apply font-display italic;
+  }
+
+  .badge-confirmed {
+    @apply bg-success/10 text-success border border-success/20;
+  }
+
+  .badge-pending {
+    @apply bg-warning/10 text-warning border border-warning/20;
+  }
+
+  .badge-declined {
+    @apply bg-destructive/10 text-destructive border border-destructive/20;
+  }
+
+  .progress-rose {
+    @apply bg-rose;
+  }
+
+  .progress-olive {
+    @apply bg-olive;
+  }
+
+  .progress-warning {
+    @apply bg-warning;
+  }
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+}
